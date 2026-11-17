@@ -1,5 +1,9 @@
 # Changelog
 
+## Non publié
+
+- Bloc Image et texte : positions « En haut » et « En bas » avec image sur toute la largeur du bloc, sur ordinateur et mobile.
+
 ## 0.1.0 — 2026-11-17
 
 - Base Next.js / Payload / PostgreSQL en TypeScript.

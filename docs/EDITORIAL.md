@@ -11,7 +11,7 @@
 | Bloc | Champs et comportement |
 | --- | --- |
 | Texte enrichi | Titre facultatif, éditeur WYSIWYG : paragraphes, titres, gras, italique, listes, liens. |
-| Image et texte | Image, surtitre, titre, WYSIWYG et position gauche/droite. Sur mobile, l’image précède le texte. |
+| Image et texte | Image, surtitre, titre, WYSIWYG et position gauche/droite/haut/bas. En haut ou en bas, l’image occupe toute la largeur du bloc et conserve ses proportions ; le texte est dessous ou dessus, y compris sur mobile. Les positions gauche/droite placent l’image avant le texte sur mobile. |
 | Vidéo YouTube | Titre, lien HTTPS YouTube, couverture facultative, légende. YouTube se charge au clic sur Lire. |
 | Image seule | Image et légende facultative. |
 | Carrousel | Titre et liste d’images avec légendes. Navigation manuelle, sans défilement automatique. |

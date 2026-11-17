@@ -265,7 +265,10 @@ export interface ImageTextBlock {
     };
     [k: string]: unknown;
   };
-  position?: ('left' | 'right') | null;
+  /**
+   * En haut ou en bas : l’image occupe toute la largeur du bloc.
+   */
+  position?: ('left' | 'right' | 'top' | 'bottom') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'imageText';

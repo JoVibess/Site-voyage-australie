@@ -9,7 +9,14 @@ export function RenderBlocks({ blocks }: { blocks: Page['layout'] }) {
     const key = block.id || i
     switch (block.blockType) {
       case 'richText': return <section className="section text-section" key={key}>{block.heading && <h2>{block.heading}</h2>}<RichText data={block.content} /></section>
-      case 'imageText': return <section className={`section split ${block.position === 'right' ? 'split-reverse' : ''}`} key={key}><figure><MediaImage media={block.image} /></figure><div>{block.eyebrow && <p className="eyebrow">{block.eyebrow}</p>}{block.heading && <h2>{block.heading}</h2>}<RichText data={block.content} /></div></section>
+      case 'imageText': {
+        const stacked = block.position === 'top' || block.position === 'bottom'
+        const image = <figure><MediaImage media={block.image} /></figure>
+        const content = <div>{block.eyebrow && <p className="eyebrow">{block.eyebrow}</p>}{block.heading && <h2>{block.heading}</h2>}<RichText data={block.content} /></div>
+        return <section className={`section split ${stacked ? 'split-stacked' : block.position === 'right' ? 'split-reverse' : ''}`} key={key}>
+          {block.position === 'bottom' ? <>{content}{image}</> : <>{image}{content}</>}
+        </section>
+      }
       case 'image': return <section className="section" key={key}><figure className="wide-image"><MediaImage media={block.image} />{block.caption && <figcaption>{block.caption}</figcaption>}</figure></section>
       case 'video': return <section className="section" key={key}>{block.heading && <h2>{block.heading}</h2>}<Video url={block.url} title={block.heading || 'Vidéo'} poster={block.poster} />{block.caption && <p className="caption">{block.caption}</p>}</section>
       case 'carousel': return <section className="section" key={key}>{block.heading && <h2>{block.heading}</h2>}<Carousel items={block.items} /></section>
