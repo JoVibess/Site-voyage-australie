@@ -636,7 +636,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteSetting {
   id: number;
   name: string;
-  tagline?: string | null;
   navigation?:
     | {
         label: string;
@@ -644,8 +643,52 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
-  email?: string | null;
+  /**
+   * Sans logo, le nom du site est affiché. Le logo renvoie vers l’accueil.
+   */
+  footerLogo?: (number | null) | Media;
+  tagline?: string | null;
   footerText?: string | null;
+  /**
+   * Ajouter et réordonner les colonnes, puis leurs liens.
+   */
+  footerMenus?:
+    | {
+        title: string;
+        links: {
+          label: string;
+          href: string;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  footerContactTitle?: string | null;
+  email?: string | null;
+  footerPhone?: string | null;
+  footerAddress?: string | null;
+  footerSocialLinks?:
+    | {
+        label: string;
+        href: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  footerLegalLinks?:
+    | {
+        label: string;
+        href: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Facultatif. Variables disponibles : {year} pour l’année et {site} pour le nom du site. Si vide : © année + nom du site.
+   */
+  footerCopyright?: string | null;
+  footerShowAdminLink?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -655,7 +698,6 @@ export interface SiteSetting {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
-  tagline?: T;
   navigation?:
     | T
     | {
@@ -663,8 +705,45 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         href?: T;
         id?: T;
       };
-  email?: T;
+  footerLogo?: T;
+  tagline?: T;
   footerText?: T;
+  footerMenus?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  footerContactTitle?: T;
+  email?: T;
+  footerPhone?: T;
+  footerAddress?: T;
+  footerSocialLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        newTab?: T;
+        id?: T;
+      };
+  footerLegalLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        newTab?: T;
+        id?: T;
+      };
+  footerCopyright?: T;
+  footerShowAdminLink?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

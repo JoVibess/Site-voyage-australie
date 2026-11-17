@@ -87,6 +87,8 @@ git push origin v0.1.0
 
 ## Déploiement
 
+Le footer se configure dans **Réglages du site → Pied de page** : logo, textes, colonnes de menu, coordonnées, réseaux sociaux, liens légaux et copyright. Le test `npm run test:footer` vérifie l’enregistrement et le rendu sur une base dédiée dont le nom se termine par `_test`.
+
 Le [guide Coolify](docs/COOLIFY.md) détaille le Dockerfile, PostgreSQL, les volumes, les secrets et les migrations. Le code, la base et les médias ont des cycles de sauvegarde distincts.
 
 Les overrides npm corrigent des dépendances transitives signalées par l’audit (Happy DOM, DOMPurify et esbuild). Les réévaluer lors des mises à jour de Payload.

@@ -21,7 +21,8 @@
     "db:migrate:create": "payload migrate:create",
     "seed": "tsx --env-file=.env scripts/seed.ts",
     "setup": "node scripts/setup.mjs",
-    "test:cms": "tsx --env-file-if-exists=.env scripts/check-cms.ts"
+    "test:cms": "tsx --env-file-if-exists=.env scripts/check-cms.ts",
+    "test:footer": "tsx --env-file-if-exists=.env scripts/check-footer.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.93.0",

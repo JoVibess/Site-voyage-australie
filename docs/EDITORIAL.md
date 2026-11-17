@@ -21,6 +21,19 @@ Les images passent par **Médiathèque** (JPEG, PNG, WebP, AVIF ; 15 Mo maximum)
 
 Dans **Réglages du site**, l’administrateur définit le nom, la navigation, le pied de page et l’adresse e-mail. Les liens des menus se configurent explicitement : créer une page ne l’ajoute pas automatiquement au menu.
 
+### Personnaliser le pied de page
+
+Ouvrir **Réglages du site → Pied de page** :
+
+- Choisir un **logo** dans la médiathèque (PNG transparent, WebP, JPEG ou AVIF). Son lien renvoie à l’accueil ; sans image, le nom du site s’affiche.
+- Modifier le **grand titre / signature** et le **texte de présentation**. Les contenus existants sont conservés.
+- Ajouter jusqu’à **quatre colonnes de menu**, chacune avec son titre et ses liens. Les colonnes et les liens se réordonnent par glisser-déposer, indépendamment du menu de l’en-tête.
+- Renseigner, si nécessaire, le **titre des coordonnées**, l’**e-mail**, le **téléphone** et l’**adresse**.
+- Ajouter des **réseaux sociaux / liens complémentaires**, ainsi que les **liens légaux** du bas de page. Pour chaque lien : libellé, destination et ouverture facultative dans un nouvel onglet.
+- Personnaliser le **copyright** avec les variables `{year}` et `{site}`, et afficher ou masquer le lien **Administration**.
+
+Enregistrer les réglages pour appliquer le footer à toutes les pages. Les rubriques facultatives laissées vides ne s’affichent pas. Ces réglages sont réservés aux administrateurs.
+
 L’administrateur crée les comptes dans **Utilisateurs** et choisit leur rôle. Le rédacteur peut modifier, publier et supprimer les pages et médias, mais ne peut pas gérer les autres comptes, changer son rôle ou modifier les réglages globaux. Il n’y a pas d’inscription publique après le premier compte.
 
 La base n’inclut pas de prévisualisation visuelle en direct des brouillons ni d’envoi d’e-mails : configurer un transport SMTP Payload avant d’utiliser la réinitialisation de mot de passe par e-mail. L’administrateur peut modifier les mots de passe dans l’interface.
