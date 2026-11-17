@@ -27,7 +27,7 @@ npm run dev
 
 ## Contenu et comptes
 
-Six blocs réordonnables : texte WYSIWYG, image/texte, vidéo YouTube, image seule, carrousel et grille d’images. Pages publiées/brouillons, 30 versions par page, médiathèque et paramètres de navigation. Les rédacteurs peuvent gérer et publier le contenu ; les administrateurs gèrent également les comptes et les réglages.
+Sept blocs réordonnables : texte WYSIWYG, image/texte, vidéo YouTube, image seule, carrousel, grille d’images et parcours animé. Pages publiées/brouillons, 30 versions par page, médiathèque et paramètres de navigation. Les rédacteurs peuvent gérer et publier le contenu ; les administrateurs gèrent également les comptes et les réglages.
 
 Lire le [guide de construction des pages](docs/EDITORIAL.md).
 
@@ -84,6 +84,12 @@ Pour GitLab, utiliser `git@gitlab.com:VOTRE_GROUPE/site-voyage-australie.git`. S
 git tag -a v0.1.0 -m "Première base Next.js et Payload"
 git push origin v0.1.0
 ```
+
+## Bloc Parcours
+
+Le bloc **Parcours** permet de construire un itinéraire de 1 à 20 étapes. Son animation utilise [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) avec un tracé SVG mesuré selon les positions réelles des marqueurs. Les animations sont limitées à leur composant et nettoyées au démontage.
+
+Pour la recette sur une base dédiée terminant par `_test`, `scripts/preview-parcours.ts` crée la page `/test-parcours-preview` (deux parcours, dont un à une étape). Après application des migrations, exécuter avec `NODE_ENV=production npx tsx --env-file-if-exists=.env scripts/preview-parcours.ts`, puis avec `--cleanup` après la vérification. Fournir l’URL de la base de test via `DATABASE_URL`. Ne pas utiliser la base de contenu courante.
 
 ## Déploiement
 

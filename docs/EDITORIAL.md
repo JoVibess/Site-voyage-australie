@@ -10,6 +10,7 @@
 
 | Bloc | Champs et comportement |
 | --- | --- |
+| Parcours | Titre requis, surtitre et introduction facultatifs, puis 1 à 20 étapes réordonnables. Chaque étape contient un titre court et une description WYSIWYG, avec une image et une information complémentaire facultatives. |
 | Texte enrichi | Titre facultatif, éditeur WYSIWYG : paragraphes, titres, gras, italique, listes, liens. |
 | Image et texte | Image, surtitre, titre, WYSIWYG et position gauche/droite/haut/bas. En haut ou en bas, l’image occupe toute la largeur du bloc et conserve ses proportions ; le texte est dessous ou dessus, y compris sur mobile. Les positions gauche/droite placent l’image avant le texte sur mobile. |
 | Vidéo YouTube | Titre, lien HTTPS YouTube, couverture facultative, légende. YouTube se charge au clic sur Lire. |
@@ -22,6 +23,7 @@ Les images passent par **Médiathèque** (JPEG, PNG, WebP, AVIF ; 15 Mo maximum)
 Dans **Réglages du site**, l’administrateur définit le nom, la navigation, le pied de page et l’adresse e-mail. Les liens des menus se configurent explicitement : créer une page ne l’ajoute pas automatiquement au menu.
 
 ### Personnaliser le pied de page
+
 
 Ouvrir **Réglages du site → Pied de page** :
 
@@ -37,3 +39,9 @@ Enregistrer les réglages pour appliquer le footer à toutes les pages. Les rubr
 L’administrateur crée les comptes dans **Utilisateurs** et choisit leur rôle. Le rédacteur peut modifier, publier et supprimer les pages et médias, mais ne peut pas gérer les autres comptes, changer son rôle ou modifier les réglages globaux. Il n’y a pas d’inscription publique après le premier compte.
 
 La base n’inclut pas de prévisualisation visuelle en direct des brouillons ni d’envoi d’e-mails : configurer un transport SMTP Payload avant d’utiliser la réinitialisation de mot de passe par e-mail. L’administrateur peut modifier les mots de passe dans l’interface.
+
+### Construire un parcours
+
+Dans une page, choisir **Ajouter un bloc → Parcours**, puis ajouter les étapes dans l’ordre de visite. Chaque description utilise le même éditeur enrichi que les blocs de texte. Les étapes alternent à gauche et à droite sur ordinateur ; sur mobile, le tracé reste à gauche et les contenus à droite.
+
+Le trait se dessine en fonction du défilement et les marqueurs s’activent à son passage. Remonter la page inverse la progression. Les dimensions sont recalculées après un redimensionnement ou un changement de taille du contenu. Avec la préférence système de réduction des animations, tout le parcours reste visible sans animation de scroll. Les contenus restent aussi lisibles si JavaScript est désactivé.

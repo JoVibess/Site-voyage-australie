@@ -1,0 +1,21 @@
+import type { Block } from 'payload'
+
+export const Parcours: Block = {
+  slug: 'parcours',
+  interfaceName: 'ParcoursBlock',
+  labels: { singular: 'Parcours', plural: 'Parcours' },
+  fields: [
+    { name: 'eyebrow', label: 'Surtitre', type: 'text' },
+    { name: 'heading', label: 'Titre du parcours', type: 'text', required: true },
+    { name: 'introduction', label: 'Introduction', type: 'textarea' },
+    { name: 'steps', label: 'Étapes de l’itinéraire', type: 'array', required: true, minRows: 1, maxRows: 20,
+      admin: { description: 'Réordonner les étapes par glisser-déposer. Le tracé et les animations s’adaptent automatiquement au contenu.' },
+      fields: [
+        { name: 'title', label: 'Titre court de l’étape', type: 'text', required: true, maxLength: 80 },
+        { name: 'description', label: 'Description', type: 'richText', required: true },
+        { name: 'image', label: 'Image (facultative)', type: 'upload', relationTo: 'media' },
+        { name: 'information', label: 'Information complémentaire', type: 'text', admin: { description: 'Par exemple : une durée, une distance ou un lieu de rendez-vous.' } },
+      ],
+    },
+  ],
+}

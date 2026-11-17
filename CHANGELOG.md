@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Bloc Parcours : itinéraire SVG sinueux, marqueurs GPS et contenus synchronisés au scroll avec GSAP / ScrollTrigger, disposition alternée sur ordinateur et une colonne sur mobile, prise en charge du mouvement réduit.
+
 - Bannière d’introduction : choix de l’alignement du texte et du bouton, à gauche ou centré.
 
 - Footer configurable dans Payload : logo, menus indépendants et réordonnables, coordonnées, réseaux sociaux, liens légaux, copyright et lien d’administration.

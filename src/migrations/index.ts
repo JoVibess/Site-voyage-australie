@@ -2,6 +2,7 @@ import * as migration_20261117_125735_initial from './20261117_125735_initial';
 import * as migration_20261117_131616_image_text_vertical_positions from './20261117_131616_image_text_vertical_positions';
 import * as migration_20261117_132223_editable_footer from './20261117_132223_editable_footer';
 import * as migration_20261117_141004_hero_text_position from './20261117_141004_hero_text_position';
+import * as migration_20261117_142244_parcours_block from './20261117_142244_parcours_block';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261117_141004_hero_text_position.up,
     down: migration_20261117_141004_hero_text_position.down,
-    name: '20261117_141004_hero_text_position'
+    name: '20261117_141004_hero_text_position',
+  },
+  {
+    up: migration_20261117_142244_parcours_block.up,
+    down: migration_20261117_142244_parcours_block.down,
+    name: '20261117_142244_parcours_block'
   },
 ];

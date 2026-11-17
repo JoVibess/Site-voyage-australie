@@ -212,7 +212,8 @@ export interface Page {
     linkLabel?: string | null;
     linkUrl?: string | null;
   };
-  layout?: (TextBlock | ImageTextBlock | VideoBlock | ImageBlock | CarouselBlock | GalleryBlock)[] | null;
+  layout?:
+    (ParcoursBlock | TextBlock | ImageTextBlock | VideoBlock | ImageBlock | CarouselBlock | GalleryBlock)[] | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -220,6 +221,45 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ParcoursBlock".
+ */
+export interface ParcoursBlock {
+  eyebrow?: string | null;
+  heading: string;
+  introduction?: string | null;
+  /**
+   * Réordonner les étapes par glisser-déposer. Le tracé et les animations s’adaptent automatiquement au contenu.
+   */
+  steps: {
+    title: string;
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    image?: (number | null) | Media;
+    /**
+     * Par exemple : une durée, une distance ou un lieu de rendez-vous.
+     */
+    information?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'parcours';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -499,6 +539,7 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        parcours?: T | ParcoursBlockSelect<T>;
         richText?: T | TextBlockSelect<T>;
         imageText?: T | ImageTextBlockSelect<T>;
         video?: T | VideoBlockSelect<T>;
@@ -515,6 +556,26 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ParcoursBlock_select".
+ */
+export interface ParcoursBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  introduction?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        information?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
