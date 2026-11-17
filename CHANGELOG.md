@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Parcours : le tracé s’arrête au dernier marqueur GPS, sans prolongement après la dernière étape.
+
 - Bloc Parcours : itinéraire SVG sinueux, marqueurs GPS et contenus synchronisés au scroll avec GSAP / ScrollTrigger, disposition alternée sur ordinateur et une colonne sur mobile, prise en charge du mouvement réduit.
 
 - Bannière d’introduction : choix de l’alignement du texte et du bouton, à gauche ou centré.

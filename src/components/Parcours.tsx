@@ -57,22 +57,22 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
       resetStyles()
 
       const mobile = window.matchMedia('(max-width: 760px)').matches
-      const routePoints = [...points, { x: points.at(-1)!.x, y: points.at(-1)!.y + 60 }]
-      const path = buildRoutePath(routePoints, mobile ? 12 : 62)
+      const path = buildRoutePath(points, mobile ? 12 : 62)
       svg!.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`)
       base!.setAttribute('d', path)
       line!.setAttribute('d', path)
       root!.dataset.enhanced = 'true'
 
       const length = line!.getTotalLength()
-      if (reducedMotion.matches || length === 0) return
+      if (reducedMotion.matches) return
       const sampleCount = Math.min(2048, Math.max(128, Math.ceil(length / 6)))
-      const samples = Array.from({ length: sampleCount + 1 }, (_, index) => ({
+      const samples = length === 0 ? [] : Array.from({ length: sampleCount + 1 }, (_, index) => ({
         y: line!.getPointAtLength(length * index / sampleCount).y,
         progress: index / sampleCount,
       }))
-      const start = routePoints[0].y - 100
-      const end = routePoints.at(-1)!.y
+      const start = points[0].y - 100
+      // Finish revealing the last card without extending the SVG past its marker.
+      const end = points.at(-1)!.y + 40
       const cursor = { y: start }
       line!.style.strokeDasharray = `${length} ${length}`
 
