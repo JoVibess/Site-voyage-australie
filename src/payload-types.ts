@@ -201,6 +201,10 @@ export interface Page {
    */
   slug: string;
   hero: {
+    /**
+     * Aligne le surtitre, le titre, l’introduction et le bouton, sur ordinateur et mobile.
+     */
+    textPosition?: ('left' | 'center') | null;
     eyebrow?: string | null;
     heading: string;
     description?: string | null;
@@ -484,6 +488,7 @@ export interface PagesSelect<T extends boolean = true> {
   hero?:
     | T
     | {
+        textPosition?: T;
         eyebrow?: T;
         heading?: T;
         description?: T;

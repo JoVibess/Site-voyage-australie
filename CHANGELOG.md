@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Bannière d’introduction : choix de l’alignement du texte et du bouton, à gauche ou centré.
+
 - Footer configurable dans Payload : logo, menus indépendants et réordonnables, coordonnées, réseaux sociaux, liens légaux, copyright et lien d’administration.
 
 - Bloc Image et texte : positions « En haut » et « En bas » avec image sur toute la largeur du bloc, sur ordinateur et mobile.

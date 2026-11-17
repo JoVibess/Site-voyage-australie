@@ -12,6 +12,7 @@ export const Pages: CollectionConfig = {
     { name: 'title', label: 'Titre de la page', type: 'text', required: true },
     { name: 'slug', label: 'Adresse de la page', type: 'text', unique: true, required: true, index: true, admin: { description: 'Utiliser accueil pour la page d’accueil. Exemple : notre-voyage.' }, validate: (value: string | null | undefined) => Boolean(value && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && !['admin', 'api'].includes(value)) || 'Utilisez des minuscules, chiffres et tirets. admin et api sont réservés.' },
     { name: 'hero', label: 'Bannière d’introduction', type: 'group', fields: [
+      { name: 'textPosition', label: 'Position du texte', type: 'select', defaultValue: 'left', options: [{ label: 'À gauche', value: 'left' }, { label: 'Centré', value: 'center' }], admin: { description: 'Aligne le surtitre, le titre, l’introduction et le bouton, sur ordinateur et mobile.' } },
       { name: 'eyebrow', label: 'Surtitre', type: 'text' },
       { name: 'heading', label: 'Grand titre', type: 'text', required: true },
       { name: 'description', label: 'Introduction', type: 'textarea' },

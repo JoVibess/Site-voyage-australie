@@ -2,7 +2,7 @@
 
 1. Ouvrir `/admin`. Au premier lancement, créer son compte : il devient administrateur.
 2. Dans **Pages**, créer une page. L’adresse `accueil` correspond à `/`. Les autres adresses, par exemple `lorem-ipsum`, correspondent à `/lorem-ipsum`.
-3. Remplir la bannière : surtitre, grand titre, introduction, image et bouton facultatifs.
+3. Remplir la bannière : surtitre, grand titre, introduction, image et bouton facultatifs. Le champ **Position du texte** propose **À gauche** (par défaut) ou **Centré** ; ce choix s’applique à l’ensemble du texte et au bouton, sur ordinateur et mobile.
 4. Dans **Blocs de construction**, choisir **Ajouter un bloc**. Donner un nom interne au bloc pour faciliter son repérage, puis compléter ses champs.
 5. Réordonner les blocs par glisser-déposer. Replier les blocs pour naviguer dans une longue page.
 6. Enregistrer un brouillon ou publier. Seule la version publiée est visible sur le site public. Les modifications non publiées d’une page existante ne remplacent pas sa version publique.
