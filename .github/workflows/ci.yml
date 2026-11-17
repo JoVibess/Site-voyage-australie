@@ -8,6 +8,18 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: australie_test
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U test -d australie_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/australie_test
+      PAYLOAD_SECRET: ci-only-test-secret-not-for-production
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,8 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run generate:types && npm run generate:importmap
-        env:
-          PAYLOAD_SECRET: ci-generation-only-not-a-runtime-secret
       - run: git diff --exit-code -- src/payload-types.ts 'src/app/(payload)/admin/importMap.js'
       - run: npm run typecheck && npm test
+      - run: npm run db:migrate && npm run test:cms
       - run: npm run build

@@ -1,6 +1,6 @@
 # Site voyage Australie
 
-Base de site vitrine **Next.js + Payload CMS + PostgreSQL**, inspirée de la structure de NewOneByC. Le contenu de démonstration est en lorem ipsum. La priorité est la construction des pages depuis Payload.
+Base de site vitrine **Next.js + Payload CMS + PostgreSQL**. Le contenu de démonstration est en lorem ipsum. La priorité est la construction des pages depuis Payload.
 
 ## Démarrer
 
@@ -65,7 +65,7 @@ git push -u origin feat/nom-de-la-fonctionnalite
 
 En développement, Payload synchronise les schémas automatiquement. Créer malgré tout une migration pour chaque changement de schéma à livrer. Ne pas appliquer les migrations sur une base de développement déjà synchronisée sans vérifier l’avertissement Payload : les tester sur une base distincte, vide ou restaurée depuis staging. En production, la synchronisation automatique est désactivée.
 
-La CI GitHub vérifie les types générés, TypeScript, les tests et le build. Activer ensuite la protection de `main` et exiger la CI dans les paramètres du dépôt distant.
+La CI GitHub vérifie les types générés, TypeScript, les tests, les migrations sur une base PostgreSQL vierge, les permissions CMS et le build. `npm run test:cms` nécessite une base de test sans utilisateurs ; il crée et supprime ses propres comptes/pages. Activer ensuite la protection de `main` et exiger la CI dans les paramètres du dépôt distant.
 
 ## Relier à GitHub ou GitLab
 

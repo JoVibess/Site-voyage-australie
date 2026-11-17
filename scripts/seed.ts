@@ -40,3 +40,4 @@ if (!settings.navigation?.length) await payload.updateGlobal({ slug: 'site-setti
 } })
 console.log('Page lorem ipsum publiée : 5 blocs et 3 images de démonstration. Le bloc YouTube est disponible dans Payload ; ajoutez votre propre lien.')
 await payload.destroy()
+process.exit(0)

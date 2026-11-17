@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
-    "start": "next start --hostname 0.0.0.0",
+    "start": "node --env-file-if-exists=.env scripts/start-local.mjs",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "payload": "payload",
@@ -20,7 +20,8 @@
     "db:migrate": "payload migrate",
     "db:migrate:create": "payload migrate:create",
     "seed": "tsx --env-file=.env scripts/seed.ts",
-    "setup": "node scripts/setup.mjs"
+    "setup": "node scripts/setup.mjs",
+    "test:cms": "tsx --env-file-if-exists=.env scripts/check-cms.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.93.0",

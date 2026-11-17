@@ -9,7 +9,7 @@ export const Users: CollectionConfig = {
   access: { create: isAdmin, read: adminOrSelf, update: adminOrSelf, delete: isAdmin },
   fields: [
     { name: 'name', label: 'Nom', type: 'text', required: true },
-    { name: 'role', label: 'Rôle', type: 'select', required: true, defaultValue: 'editor', saveToJWT: true, access: { create: adminField, update: adminField }, options: [{ label: 'Administrateur', value: 'admin' }, { label: 'Rédacteur', value: 'editor' }] },
+    { name: 'role', label: 'Rôle', type: 'select', required: true, defaultValue: 'editor', saveToJWT: true, admin: { condition: (_data, _siblingData, { user }) => user?.role === 'admin' }, access: { create: adminField, update: adminField }, options: [{ label: 'Administrateur', value: 'admin' }, { label: 'Rédacteur', value: 'editor' }] },
   ],
   hooks: {
     beforeChange: [async ({ data, operation, req }) => {
