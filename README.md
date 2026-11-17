@@ -1,0 +1,92 @@
+# Site voyage Australie
+
+Base de site vitrine **Next.js + Payload CMS + PostgreSQL**, inspirée de la structure de NewOneByC. Le contenu de démonstration est en lorem ipsum. La priorité est la construction des pages depuis Payload.
+
+## Démarrer
+
+Node.js **24.22.3** (voir `.nvmrc`), npm et PostgreSQL 17. Docker Desktop n’est nécessaire que si vous utilisez la base locale fournie.
+
+```bash
+cd /Users/jdx/Documents/MFR/Site-voyage-australie
+nvm install
+nvm use
+npm ci
+npm run setup
+npm run db:start
+npm run db:migrate
+npm run seed
+npm run dev
+```
+
+- Site : http://localhost:3000
+- Administration : http://localhost:3000/admin — créer son premier compte administrateur.
+- `npm run setup` crée `.env` avec un secret aléatoire, sans écraser un fichier existant.
+- Sans Docker : créer une base PostgreSQL, adapter `DATABASE_URL` dans `.env`, puis ignorer `db:start`.
+- Le seed est facultatif et n’écrase pas une page `accueil` existante. Il crée cinq exemples de blocs et trois images abstraites. Le bloc vidéo est disponible dans Payload ; fournir votre propre lien YouTube.
+- `npm run db:stop` arrête PostgreSQL sans supprimer ses données.
+
+## Contenu et comptes
+
+Six blocs réordonnables : texte WYSIWYG, image/texte, vidéo YouTube, image seule, carrousel et grille d’images. Pages publiées/brouillons, 30 versions par page, médiathèque et paramètres de navigation. Les rédacteurs peuvent gérer et publier le contenu ; les administrateurs gèrent également les comptes et les réglages.
+
+Lire le [guide de construction des pages](docs/EDITORIAL.md).
+
+## Structure
+
+```text
+src/app/(frontend)/       Pages publiques et styles
+src/app/(payload)/        Administration et API Payload
+src/blocks/              Schémas des blocs éditoriaux
+src/collections/         Pages, médias, utilisateurs
+src/components/          Rendu public des blocs
+src/globals/             Navigation et réglages
+src/migrations/          Migrations PostgreSQL versionnées
+src/payload-types.ts     Types générés à committer
+media/                   Fichiers téléversés, ignorés par Git
+```
+
+## Développer et versionner proprement
+
+Utiliser `main` comme branche stable et une branche courte par fonctionnalité. Commits ciblés, par exemple `feat(cms): add quote block`, `fix(media): preserve alt text`, `docs: update deployment guide`. `package-lock.json`, types générés, import map et migrations sont versionnés. Ne jamais committer `.env`, `node_modules`, `.next` ou `media`.
+
+```bash
+git switch -c feat/nom-de-la-fonctionnalite
+# Modifier les schémas ou composants.
+npm run generate:types
+npm run generate:importmap
+npm run db:migrate:create -- nom_de_la_modification
+npm run typecheck
+npm test
+npm run build
+git add src tests package.json package-lock.json
+git commit -m "feat(cms): description de la modification"
+git push -u origin feat/nom-de-la-fonctionnalite
+```
+
+En développement, Payload synchronise les schémas automatiquement. Créer malgré tout une migration pour chaque changement de schéma à livrer. Ne pas appliquer les migrations sur une base de développement déjà synchronisée sans vérifier l’avertissement Payload : les tester sur une base distincte, vide ou restaurée depuis staging. En production, la synchronisation automatique est désactivée.
+
+La CI GitHub vérifie les types générés, TypeScript, les tests et le build. Activer ensuite la protection de `main` et exiger la CI dans les paramètres du dépôt distant.
+
+## Relier à GitHub ou GitLab
+
+Le dépôt local est initialisé sur `main`. Créer un dépôt distant **vide**, puis remplacer l’URL :
+
+```bash
+git remote add origin git@github.com:VOTRE_COMPTE/site-voyage-australie.git
+git push -u origin main
+```
+
+Pour GitLab, utiliser `git@gitlab.com:VOTRE_GROUPE/site-voyage-australie.git`. Si `origin` existe déjà : `git remote set-url origin URL_DU_DEPOT`.
+
+À chaque livraison validée, mettre à jour la version et le changelog. Exemple pour la première livraison :
+
+```bash
+git tag -a v0.1.0 -m "Première base Next.js et Payload"
+git push origin v0.1.0
+```
+
+## Déploiement
+
+Le [guide Coolify](docs/COOLIFY.md) détaille le Dockerfile, PostgreSQL, les volumes, les secrets et les migrations. Le code, la base et les médias ont des cycles de sauvegarde distincts.
+
+Les overrides npm corrigent des dépendances transitives signalées par l’audit (Happy DOM, DOMPurify et esbuild). Les réévaluer lors des mises à jour de Payload.

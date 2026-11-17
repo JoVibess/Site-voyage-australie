@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0 — 2026-11-17
+
+- Base Next.js / Payload / PostgreSQL en TypeScript.
+- Six blocs : WYSIWYG, image et texte, vidéo YouTube, image, carrousel, grille.
+- Administration française, rôles administrateur/rédacteur, brouillons et historique.
+- Contenus et illustrations abstraites de démonstration en lorem ipsum.
+- Dockerfile Coolify, migration initiale, vérifications CI et documentation.
