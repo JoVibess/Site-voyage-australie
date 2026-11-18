@@ -27,7 +27,6 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
     const anchors = Array.from(track.querySelectorAll<HTMLElement>('.parcours-anchor'))
     const pins = Array.from(track.querySelectorAll<SVGSVGElement>('.parcours-pin'))
     const dots = Array.from(track.querySelectorAll<HTMLElement>('.parcours-dot-active'))
-    const cards = Array.from(track.querySelectorAll<HTMLElement>('.parcours-card'))
     if (!anchors.length) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -38,7 +37,7 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
     let signature = ''
 
     function resetStyles() {
-      for (const element of [...pins, ...dots, ...cards, line!, vehicle!]) element.removeAttribute('style')
+      for (const element of [...pins, ...dots, line!, vehicle!]) element.removeAttribute('style')
     }
 
     function measure() {
@@ -94,8 +93,6 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
           const reveal = stepRevealAtY(point.y, cursor.y)
           pins[index].style.opacity = String(reveal)
           pins[index].style.transform = `translateY(${(1 - reveal) * 10}px) scale(${0.72 + reveal * 0.28})`
-          cards[index].style.opacity = String(reveal)
-          cards[index].style.transform = `translateY(${(1 - reveal) * 22}px)`
           dots[index].style.opacity = cursor.y >= point.y ? '1' : '0'
         })
       }

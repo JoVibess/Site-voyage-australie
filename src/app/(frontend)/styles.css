@@ -30,3 +30,5 @@
 @media(max-width:760px){.footer-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.footer-about{grid-column:1/-1}.footer-brand img{max-width:min(200px,100%)}}
 @media(max-width:440px){.footer-content{grid-template-columns:minmax(0,1fr)}.footer-bottom{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(prefers-reduced-motion:no-preference){[data-text-pending]{opacity:0}}
