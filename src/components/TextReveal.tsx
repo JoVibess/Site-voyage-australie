@@ -1,15 +1,15 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
 export function TextReveal() {
   const pathname = usePathname()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const candidates = Array.from(document.querySelectorAll<HTMLElement>(
-      '.site-header a, main h1, main h2, main h3, main h4, main h5, main h6, main p, main figcaption, main blockquote, main .payload-richtext li, main .button, .site-footer h2, .site-footer h3, .site-footer p, .site-footer a, .footer-bottom > span',
+      '.site-header > .brand, .site-header > nav, main h1, main h2, main h3, main h4, main h5, main h6, main p, main figcaption, main blockquote, main .payload-richtext li, main .button, .site-footer > .footer-brand, .site-footer > h2, .footer-content > *, .footer-bottom',
     ))
     const selected = new Set(candidates)
     // Animate a text block once, including its inline links and formatting.
@@ -17,7 +17,7 @@ export function TextReveal() {
       for (let parent = element.parentElement; parent; parent = parent.parentElement) {
         if (selected.has(parent)) return false
       }
-      return Boolean(element.textContent?.trim()) && !element.closest('[aria-hidden="true"]')
+      return Boolean(element.textContent?.trim() || element.querySelector('img')) && !element.closest('[aria-hidden="true"]')
     })
     const animations = new Set<Animation>()
     let observer: IntersectionObserver | undefined
@@ -26,10 +26,13 @@ export function TextReveal() {
       if (!element.hasAttribute('data-text-pending')) return
       element.removeAttribute('data-text-pending')
       if (!animate || motion.matches) return
+      // Animate layout groups so inline menu links and image logos move too.
+      const header = element.closest('.site-header')
+      const delay = header ? (element.matches('nav') ? 180 : 80) : 0
       const animation = element.animate([
         { opacity: 0, transform: 'translateY(18px)' },
         { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 750, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+      ], { duration: 750, delay, fill: 'backwards', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
       animations.add(animation)
       animation.onfinish = () => animations.delete(animation)
     }
