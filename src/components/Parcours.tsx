@@ -114,8 +114,8 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
           y: end, duration: 1, ease: 'none', onUpdate: render,
           scrollTrigger: {
             trigger: track,
-            start: `top+=${start} 72%`,
-            end: `top+=${end} 72%`,
+            start: `top+=${start} 55%`,
+            end: `top+=${end} 55%`,
             scrub: 0.25,
             invalidateOnRefresh: true,
             onRefresh: syncToScroll,
