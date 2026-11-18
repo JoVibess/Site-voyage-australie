@@ -4,6 +4,7 @@
 @media(max-width:440px){.gallery{grid-template-columns:1fr}.gallery figure>img{height:290px}}
 .split.split-stacked{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,48px)}
 .hero--center .hero-content{text-align:center}
+@media(prefers-reduced-motion:no-preference){.hero-image>img{will-change:transform}}
 .hero--center h1,.hero--center .hero-description{margin-inline:auto}
 .hero--center .hero-shade{background:linear-gradient(90deg,rgba(20,29,22,.12),rgba(20,29,22,.45) 50%,rgba(20,29,22,.12))}
 .split.split-stacked>figure{height:auto;min-width:0}
