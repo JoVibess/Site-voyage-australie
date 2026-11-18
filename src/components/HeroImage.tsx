@@ -18,8 +18,11 @@ export function HeroImage({ media }: { media: Page['hero']['image'] }) {
     const update = () => {
       pendingFrame = 0
       const { top, height } = frame.getBoundingClientRect()
-      // Keep the original cover dimensions; only compensate for scrolling.
-      const offset = motion.matches ? 0 : Math.min(height, Math.max(0, -top))
+      // Extend only behind the header so the photo can stay fixed from the
+      // first scroll pixel without exposing an empty strip above it.
+      const leadIn = motion.matches ? 0 : Math.max(0, top + window.scrollY)
+      const offset = motion.matches ? 0 : Math.min(height + leadIn, Math.max(0, window.scrollY)) - leadIn
+      photo.style.height = `calc(100% + ${leadIn}px)`
       photo.style.transform = `translate3d(0, ${offset}px, 0)`
     }
     const schedule = () => {
@@ -38,6 +41,7 @@ export function HeroImage({ media }: { media: Page['hero']['image'] }) {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       motion.removeEventListener('change', schedule)
+      photo.style.removeProperty('height')
       photo.style.removeProperty('transform')
     }
   }, [media])
