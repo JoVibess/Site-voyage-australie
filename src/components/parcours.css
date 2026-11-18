@@ -27,6 +27,9 @@
 .parcours-image{margin-top:25px;aspect-ratio:4/3;overflow:hidden;border-radius:2px}
 .parcours-image img{width:100%;height:100%;object-fit:cover}
 .parcours-card:focus-within{opacity:1!important;transform:none!important}
+@media(min-width:761px){
+  .parcours-step:nth-child(3){top:-120px}
+}
 @media(max-width:760px){
   .parcours-heading{text-align:left;margin-bottom:20px}
   .parcours-track{padding:32px 0 40px}
