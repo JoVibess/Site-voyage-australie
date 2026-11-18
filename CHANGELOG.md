@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Parcours : véhicule SVG fourni, teinté comme le tracé et synchronisé avec son extrémité au scroll dans les deux sens ; position fixe en mode mouvement réduit.
+
 - Parcours : virages plus arrondis aux marqueurs et étapes rapprochées verticalement sur ordinateur et mobile.
 
 - Parcours : traversées gauche/droite plus marquées sur ordinateur et espacement resserré. Titres H2 et marges entre blocs réduits sur l’ensemble du site.

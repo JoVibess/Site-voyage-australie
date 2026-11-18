@@ -7,6 +7,7 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { ParcoursBlock } from '@/payload-types'
 import { buildRoutePath, routeProgressAtY, stepRevealAtY } from '@/lib/parcours'
 import { MediaImage } from './MediaImage'
+import { ParcoursVehicle } from './ParcoursVehicle'
 import './parcours.css'
 
 export function Parcours({ block }: { block: ParcoursBlock }) {
@@ -19,7 +20,8 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
     const svg = root?.querySelector<SVGSVGElement>('.parcours-route')
     const base = svg?.querySelector<SVGPathElement>('.parcours-route-base')
     const line = svg?.querySelector<SVGPathElement>('.parcours-route-progress')
-    if (!root || !track || !svg || !base || !line) return
+    const vehicle = track?.querySelector<HTMLElement>('.parcours-vehicle')
+    if (!root || !track || !svg || !base || !line || !vehicle) return
 
     gsap.registerPlugin(ScrollTrigger)
     const anchors = Array.from(track.querySelectorAll<HTMLElement>('.parcours-anchor'))
@@ -36,7 +38,7 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
     let signature = ''
 
     function resetStyles() {
-      for (const element of [...pins, ...dots, ...cards, line!]) element.removeAttribute('style')
+      for (const element of [...pins, ...dots, ...cards, line!, vehicle!]) element.removeAttribute('style')
     }
 
     function measure() {
@@ -64,7 +66,15 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
       root!.dataset.enhanced = 'true'
 
       const length = line!.getTotalLength()
-      if (reducedMotion.matches) return
+      function positionVehicle(distance: number, visible: boolean) {
+        const point = length > 0 ? line!.getPointAtLength(distance) : points[0]
+        vehicle!.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) translate(-50%, -50%)`
+        vehicle!.style.opacity = visible ? '1' : '0'
+      }
+      if (reducedMotion.matches) {
+        positionVehicle(length, true)
+        return
+      }
       const sampleCount = Math.min(2048, Math.max(128, Math.ceil(length / 6)))
       const samples = length === 0 ? [] : Array.from({ length: sampleCount + 1 }, (_, index) => ({
         y: line!.getPointAtLength(length * index / sampleCount).y,
@@ -77,7 +87,9 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
       line!.style.strokeDasharray = `${length} ${length}`
 
       function render() {
-        line!.style.strokeDashoffset = String(length * (1 - routeProgressAtY(samples, cursor.y)))
+        const distance = length * routeProgressAtY(samples, cursor.y)
+        line!.style.strokeDashoffset = String(length - distance)
+        positionVehicle(distance, cursor.y >= points[0].y)
         points.forEach((point, index) => {
           const reveal = stepRevealAtY(point.y, cursor.y)
           pins[index].style.opacity = String(reveal)
@@ -175,6 +187,7 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
           </article>
         </li>)}
       </ol>
+      <div className="parcours-vehicle" aria-hidden="true"><ParcoursVehicle /></div>
     </div>
   </section>
 }
