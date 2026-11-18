@@ -1,6 +1,6 @@
 # Site voyage Australie
 
-Base de site vitrine **Next.js + Payload CMS + PostgreSQL**. Le contenu de démonstration est en lorem ipsum. La priorité est la construction des pages depuis Payload.
+Site vitrine **Next.js + Payload CMS + PostgreSQL** pour le voyage d’études BTS FED en Australie, du 9 au 23 octobre 2027. Les pages et les menus se modifient depuis Payload. Le seed initial reste une démonstration en lorem ipsum.
 
 ## Démarrer
 
@@ -30,6 +30,20 @@ npm run dev
 Sept blocs réordonnables : texte WYSIWYG, image/texte, vidéo YouTube, image seule, carrousel, grille d’images et parcours animé. Pages publiées/brouillons, 30 versions par page, médiathèque et paramètres de navigation. Les rédacteurs peuvent gérer et publier le contenu ; les administrateurs gèrent également les comptes et les réglages.
 
 Lire le [guide de construction des pages](docs/EDITORIAL.md).
+
+### Contenu du voyage d’études
+
+Les pages **Accueil**, **Le voyage**, **L’équipe** (`/notre-equipe`, adresse existante conservée) et **Nous contacter** sont alimentées par le contenu de `scripts/content/study-trip.ts`. Le parcours complet de onze étapes est sur **Le voyage** ; l’accueil en présente les trois premières. Les visites sont des pistes en préparation, sans réservation, tarif ou horaire confirmé.
+
+Les prénoms de l’équipe et l’adresse `voyage.australie@example.org` sont explicitement fictifs. Les remplacer dans Payload avant diffusion. L’adresse de démonstration n’est pas un contact opérationnel.
+
+Pour prévisualiser l’import sur une base configurée dans `.env` :
+
+```bash
+node --import tsx --env-file=.env scripts/populate-study-trip.ts
+```
+
+Ajouter `--apply` **remplace et publie** le contenu des quatre pages ainsi que les menus et les textes du footer. L’import conserve l’image actuelle de l’accueil, les pages étrangères à ce projet et les réglages non concernés. Il sauvegarde les documents précédents dans un fichier JSON privé du dossier temporaire (chemin affiché), puis applique les modifications dans une transaction. Les versions Payload des pages sont également conservées. Ne pas relancer cet import après des modifications éditoriales sans vérifier le remplacement souhaité. Pour une sauvegarde durable, copier le JSON hors du dossier temporaire ; les fichiers médias et la base nécessitent leurs propres sauvegardes.
 
 ## Structure
 
