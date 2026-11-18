@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Parcours : traversées gauche/droite plus marquées sur ordinateur et espacement resserré. Titres H2 et marges entre blocs réduits sur l’ensemble du site.
+
 - Parcours : le tracé s’arrête au dernier marqueur GPS, sans prolongement après la dernière étape.
 
 - Bloc Parcours : itinéraire SVG sinueux, marqueurs GPS et contenus synchronisés au scroll avec GSAP / ScrollTrigger, disposition alternée sur ordinateur et une colonne sur mobile, prise en charge du mouvement réduit.
