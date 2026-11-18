@@ -4,7 +4,7 @@ import { buildRoutePath, routeProgressAtY, stepRevealAtY } from '../src/lib/parc
 
 test('Le tracé relie des marqueurs espacés irrégulièrement sans rupture', () => {
   assert.equal(buildRoutePath([], 20), '')
-  assert.equal(buildRoutePath([{ x: 50, y: 60 }, { x: 70, y: 300 }, { x: 50, y: 900 }], 20), 'M 50 60 C 70 180, 50 180, 70 300 C 50 600, 70 600, 50 900')
+  assert.equal(buildRoutePath([{ x: 50, y: 60 }, { x: 70, y: 300 }, { x: 50, y: 900 }], 20), 'M 50 60 C 50 216, 70 144, 70 300 C 70 690, 50 510, 50 900')
 })
 test('La progression suit la hauteur réelle, et non un pourcentage linéaire de la longueur', () => {
   const samples = [{ y: 10, progress: 0 }, { y: 100, progress: 0.3 }, { y: 120, progress: 0.7 }, { y: 200, progress: 1 }]

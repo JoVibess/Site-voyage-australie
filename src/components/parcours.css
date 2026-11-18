@@ -8,15 +8,15 @@
 .parcours-route path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .parcours-route-base{stroke:var(--route-track);stroke-width:2;stroke-dasharray:3 10}
 .parcours-route-progress{stroke:var(--route-accent);stroke-width:2.5}
-.parcours-steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:52px}
-.parcours-step{display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,26vw,320px) minmax(0,1fr);align-items:start;min-height:220px;position:relative}
+.parcours-steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.parcours-step{display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,26vw,320px) minmax(0,1fr);align-items:start;min-height:170px;position:relative}
 .parcours-anchor{position:relative;grid-column:2;grid-row:1;justify-self:start;width:48px;height:64px;margin-top:24px;left:12px}
 .parcours-step:nth-child(even) .parcours-anchor{justify-self:end;left:-12px}
 .parcours-pin{position:absolute;width:36px;height:47px;left:6px;top:0;overflow:visible;transform-origin:50% 100%;fill:var(--route-accent);filter:drop-shadow(0 3px 3px #30352d15)}
 .parcours-pin circle{fill:var(--paper,#fbf7ee)}
 .parcours-dot{position:absolute;bottom:4px;left:20px;width:8px;height:8px;border-radius:50%;background:var(--route-track);box-shadow:0 0 0 5px var(--paper,#fbf7ee)}
 .parcours-dot-active{display:block;width:100%;height:100%;border-radius:50%;background:var(--route-accent)}
-.parcours-card{grid-column:1;grid-row:1;padding:20px 0 28px;min-width:0;overflow-wrap:anywhere}
+.parcours-card{grid-column:1;grid-row:1;padding:20px 0 12px;min-width:0;overflow-wrap:anywhere}
 .parcours-step:nth-child(even) .parcours-card{grid-column:3}
 .parcours-step-number{font-size:.75rem;letter-spacing:.2em;color:var(--route-accent);margin:0 0 15px;display:flex;align-items:center;gap:12px}
 .parcours-step-number::after{content:'';width:45px;height:1px;background:var(--route-track)}
@@ -31,8 +31,8 @@
   .parcours-heading{text-align:left;margin-bottom:20px}
   .parcours-track{padding:32px 0 40px}
   .parcours-track::before{left:24px}
-  .parcours-steps{gap:36px}
-  .parcours-step{grid-template-columns:48px minmax(0,1fr);gap:22px;min-height:220px}
+  .parcours-steps{gap:20px}
+  .parcours-step{grid-template-columns:48px minmax(0,1fr);gap:22px;min-height:0}
   .parcours-anchor,.parcours-step:nth-child(even) .parcours-anchor{grid-column:1;justify-self:center;left:0}
   .parcours-card,.parcours-step:nth-child(even) .parcours-card{grid-column:2}
   .parcours-card h3{font-size:1.8rem}

@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Parcours : virages plus arrondis aux marqueurs et étapes rapprochées verticalement sur ordinateur et mobile.
+
 - Parcours : traversées gauche/droite plus marquées sur ordinateur et espacement resserré. Titres H2 et marges entre blocs réduits sur l’ensemble du site.
 
 - Parcours : le tracé s’arrête au dernier marqueur GPS, sans prolongement après la dernière étape.

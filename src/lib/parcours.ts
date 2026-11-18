@@ -6,10 +6,13 @@ export function buildRoutePath(points: RoutePoint[], bend: number): string {
   return points.reduce((path, point, index) => {
     if (index === 0) return `M ${point.x} ${point.y}`
     const previous = points[index - 1]
-    const middle = (previous.y + point.y) / 2
+    const height = point.y - previous.y
+    const reach = height * 0.65
     const direction = index % 2 === 0 ? -1 : 1
-    const curve = Math.min(bend, (point.y - previous.y) / 4)
-    return `${path} C ${previous.x + curve * direction} ${middle}, ${point.x - curve * direction} ${middle}, ${point.x} ${point.y}`
+    // Vertical tangents make the alternating desktop turns round and smooth
+    // through each marker. Keep a small meander when mobile markers align.
+    const curve = previous.x === point.x ? Math.min(bend, height / 4) : 0
+    return `${path} C ${previous.x + curve * direction} ${previous.y + reach}, ${point.x - curve * direction} ${point.y - reach}, ${point.x} ${point.y}`
   }, '')
 }
 
