@@ -9,7 +9,7 @@ export function TextReveal() {
   useLayoutEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const candidates = Array.from(document.querySelectorAll<HTMLElement>(
-      'main h1, main h2, main h3, main h4, main h5, main h6, main p, main figcaption, main blockquote, main .payload-richtext li, main .button',
+      'main h1, main h2, main h3, main h4, main h5, main h6, main p, main figcaption, main blockquote, main .payload-richtext li, main .button, main .team-photo',
     ))
     const selected = new Set(candidates)
     // Animate a text block once, including its inline links and formatting.
@@ -26,10 +26,22 @@ export function TextReveal() {
       if (!element.hasAttribute('data-text-pending')) return
       element.removeAttribute('data-text-pending')
       if (!animate || motion.matches) return
-      const animation = element.animate([
+      const isPhoto = element.matches('.team-photo')
+      // Move the whole printed card, including its caption, and settle into
+      // its own resting angle without replacing that angle after animation.
+      const frames = isPhoto ? [
+        { opacity: 0, transform: 'translate3d(var(--photo-slide), 12px, 0) rotate(calc(var(--photo-angle) + var(--photo-turn)))' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) rotate(var(--photo-angle))' },
+      ] : [
         { opacity: 0, transform: 'translateY(18px)' },
         { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 750, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+      ]
+      const animation = element.animate(frames, {
+        duration: isPhoto ? 850 : 750,
+        delay: isPhoto ? 60 + (Number(element.dataset.cardIndex) % 3) * 45 : 0,
+        fill: 'backwards',
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      })
       animations.add(animation)
       animation.onfinish = () => animations.delete(animation)
     }

@@ -1,6 +1,10 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
+import type { CSSProperties } from 'react'
 import type { TeamBlock } from '@/payload-types'
 import './team.css'
+
+// Stable, varied angles: no random values during server/client rendering.
+const photoAngles = [-2.6, 1.7, -0.9, 3.1, -1.8, 0.6, -3.2, 2.3, -0.4]
 
 export function Team({ block }: { block: TeamBlock }) {
   if (!block.members?.length) return null
@@ -12,7 +16,7 @@ export function Team({ block }: { block: TeamBlock }) {
       {block.members.map((member, index) => {
         const photo = typeof member.photo === 'object' ? member.photo : null
         return <li className="team-member" key={member.id || index}>
-          <figure className="team-photo">
+          <figure className="team-photo" data-card-index={index} style={{ '--photo-angle': `${photoAngles[index % photoAngles.length]}deg` } as CSSProperties}>
             {photo?.url
               ? <img src={photo.url} alt={photo.alt || `Portrait de ${member.name}`} width={photo.width || undefined} height={photo.height || undefined} loading={index === 0 ? 'eager' : 'lazy'} />
               : <div className="team-photo-placeholder" role="img" aria-label="Emplacement pour une photo à ajouter dans Payload" />}
