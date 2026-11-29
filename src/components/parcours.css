@@ -1,8 +1,8 @@
 .parcours{--route-accent:var(--terra,#aa563c);--route-track:#d9d9ca;position:relative}
 .parcours-heading{max-width:720px;margin:0 auto 32px;text-align:center}
 .parcours-introduction{color:var(--muted);max-width:580px;margin-inline:auto}
-.parcours-track{position:relative;padding:44px 0 56px}
-.parcours-track::before{content:'';position:absolute;left:50%;top:44px;bottom:56px;border-left:2px dashed var(--route-track)}
+.parcours-track{position:relative;padding:44px 0 0}
+.parcours-track::before{content:'';position:absolute;left:50%;top:44px;bottom:0;border-left:2px dashed var(--route-track)}
 .parcours[data-enhanced] .parcours-track::before{display:none}
 .parcours-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .parcours-route path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -34,7 +34,7 @@
 }
 @media(max-width:760px){
   .parcours-heading{text-align:left;margin-bottom:20px}
-  .parcours-track{padding:32px 0 40px}
+  .parcours-track{padding:32px 0 0}
   .parcours-track::before{left:24px}
   .parcours-steps{gap:20px}
   .parcours-step{grid-template-columns:48px minmax(0,1fr);gap:22px;min-height:0}
