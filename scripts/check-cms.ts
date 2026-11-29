@@ -32,10 +32,15 @@ try {
   const team = publicPage.layout?.[0]
   assert.equal(team?.blockType, 'team')
   if (team?.blockType === 'team') {
-    assert.equal(team.members.length, 9)
-    assert.equal(team.members[0].name, 'Lorem ipsum')
-    assert.equal(team.members.at(-1)?.name, 'Aliqua enim')
+    assert.equal(team.members.length, 7)
+    assert.equal(team.members[0].name, 'Alperen EKINCI')
+    assert.equal(team.members.at(-1)?.name, 'Alexis Morel')
     assert.ok(team.members.every(member => !member.photo))
+  }
+  const teachers = publicPage.layout?.[1]
+  assert.equal(teachers?.blockType, 'team')
+  if (teachers?.blockType === 'team') {
+    assert.deepEqual(teachers.members.map(member => member.name), ['Jean François BERNAT', 'Jérôme GIANETTA'])
   }
   await assert.rejects(payload.updateGlobal({ slug: 'site-settings', user: editorUser, overrideAccess: false, data: { name: 'Denied' } }))
   await assert.rejects(payload.create({ collection: 'pages', overrideAccess: false, data: { title: 'Denied', slug: `denied-${suffix}`, hero: { heading: 'Denied' } } }))

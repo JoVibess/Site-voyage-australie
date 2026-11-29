@@ -25,7 +25,7 @@ Les images passent par **Médiathèque** (JPEG, PNG, WebP, AVIF ; 15 Mo maximum)
 
 Dans **Pages → L’équipe**, l’introduction utilise **Présentation → Introduction épurée, sans image** : le grand titre, le surtitre et l’introduction restent éditables, sans la grande bannière photographique. La page Contact utilise également cette présentation sans image.
 
-Ouvrir le bloc **Trombinoscope / Équipe — portraits** puis un membre pour remplacer le lorem ipsum, renseigner son rôle et ajouter sa photo depuis la médiathèque. Privilégier un portrait vertical 4:5 avec le visage centré. Les fonds gris sont de simples emplacements CSS : aucune image fictive n’a été ajoutée. Réordonner, ajouter ou supprimer des membres selon les besoins, puis publier.
+Ouvrir le bloc **Les étudiants** (sept membres) ou **Les enseignants accompagnateurs** (deux membres), puis un membre pour modifier son nom, remplacer sa description lorem ipsum, renseigner son rôle et ajouter sa photo depuis la médiathèque. Privilégier un portrait vertical 4:5 avec le visage centré. Les fonds gris sont de simples emplacements CSS : aucune image fictive n’a été ajoutée. Réordonner, ajouter ou supprimer des membres selon les besoins, puis publier.
 
 Dans **Réglages du site**, l’administrateur définit le nom, la navigation, le pied de page et l’adresse e-mail. Les liens des menus se configurent explicitement : créer une page ne l’ajoute pas automatiquement au menu.
 

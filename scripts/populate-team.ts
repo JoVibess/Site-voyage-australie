@@ -7,7 +7,7 @@ import config from '../src/payload.config'
 import { teamPage } from './content/team'
 
 if (!process.argv.includes('--apply')) {
-  console.log('Aperçu : remplacer uniquement notre-equipe par une introduction épurée et neuf portraits gris avec textes lorem ipsum. Ajouter --apply pour publier.')
+  console.log('Aperçu : remplacer uniquement notre-equipe par une introduction épurée, sept étudiants et deux enseignants avec descriptions lorem ipsum. Ajouter --apply pour publier.')
   process.exit(0)
 }
 const payload = await getPayload({ config })
@@ -20,13 +20,10 @@ try {
   await payload.update({ collection: 'pages', id: existing.id, data: { ...teamPage, _status: 'published' } })
   const page = await payload.findByID({ collection: 'pages', id: existing.id, depth: 1 })
   assert.equal(page.hero.variant, 'editorial')
-  assert.equal(page.layout?.length, 1)
-  const block = page.layout?.[0]
-  assert.equal(block?.blockType, 'team')
-  if (block?.blockType === 'team') {
-    assert.equal(block.members.length, 9)
-    assert.ok(block.members.every(member => !member.photo))
-  }
+  assert.equal(page.layout?.length, 2)
+  const groups = page.layout?.filter(block => block.blockType === 'team') || []
+  assert.deepEqual(groups.map(group => group.members.length), [7, 2])
+  assert.ok(groups.every(group => group.members.every(member => !member.photo)))
   console.log(`Page Équipe publiée : 9 encarts sans image. Sauvegarde : ${backup}`)
 } finally {
   await payload.destroy()
