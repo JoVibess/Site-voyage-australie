@@ -1,6 +1,6 @@
 import type { Page, TeamBlock } from '../../src/payload-types'
 
-export const studentNames = ['Alperen EKINCI', 'Haydan WILBAUX', 'Joey DECROIX', 'Elisa CAMP', 'Nacim', 'Kenzo Bouveret', 'Alexis Morel']
+export const studentNames = ['Alperen EKINCI', 'Haydan WILBAUX', 'Joey DECROIX', 'Elisa CAMP', 'Nassim', 'Kenzo Bouveret', 'Alexis Morel']
 export const teacherNames = ['Jean François BERNAT', 'Jérôme GIANETTA']
 const descriptions = [
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
