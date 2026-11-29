@@ -23,11 +23,17 @@ Les images passent par **Médiathèque** (JPEG, PNG, WebP, AVIF ; 15 Mo maximum)
 
 ### Modifier la page Équipe
 
-Dans **Pages → L’équipe**, l’introduction utilise **Présentation → Introduction épurée, sans image** : le grand titre, le surtitre et l’introduction restent éditables, sans la grande bannière photographique. Les autres pages conservent leur bannière.
+Dans **Pages → L’équipe**, l’introduction utilise **Présentation → Introduction épurée, sans image** : le grand titre, le surtitre et l’introduction restent éditables, sans la grande bannière photographique. La page Contact utilise également cette présentation sans image.
 
 Ouvrir le bloc **Trombinoscope / Équipe — portraits** puis un membre pour remplacer le lorem ipsum, renseigner son rôle et ajouter sa photo depuis la médiathèque. Privilégier un portrait vertical 4:5 avec le visage centré. Les fonds gris sont de simples emplacements CSS : aucune image fictive n’a été ajoutée. Réordonner, ajouter ou supprimer des membres selon les besoins, puis publier.
 
 Dans **Réglages du site**, l’administrateur définit le nom, la navigation, le pied de page et l’adresse e-mail. Les liens des menus se configurent explicitement : créer une page ne l’ajoute pas automatiquement au menu.
+
+### Modifier la page Contact
+
+Dans **Pages → Nous contacter**, le titre et la phrase d’introduction se modifient dans **Bannière d’introduction**, avec la présentation **Introduction épurée, sans image**. Le premier bloc **Coordonnées** contient l’e-mail, le téléphone et la mention provisoire ; le second bloc **Résumé du voyage** contient le court rappel du projet. Ces contenus utilisent l’éditeur de texte enrichi.
+
+L’e-mail `voyage.australie@example.org` et le numéro `00 00 00 00 00` sont fictifs. Remplacer aussi la destination du lien e-mail lors de sa modification. Le téléphone est volontairement affiché sans lien d’appel tant qu’il s’agit d’un emplacement fictif ; un lien `tel:` pourra être ajouté dans l’éditeur avec le vrai numéro. Les coordonnées du footer se modifient séparément dans les réglages du site.
 
 ### Personnaliser le pied de page
 

@@ -1,0 +1,11 @@
+.contact-page{max-width:1120px;margin-inline:auto;padding:64px 40px 40px}
+.contact-page .editorial-intro{padding:0;margin:0 0 30px}
+.contact-page .editorial-intro h1{font-size:clamp(2.8rem,5vw,4.5rem);margin-bottom:20px}
+.contact-page .editorial-intro-description{max-width:570px}
+.contact-page .text-section{max-width:720px;padding:0;text-align:left;margin:0}
+.contact-page .text-section:first-child{margin-bottom:52px}
+.contact-page .text-section:first-child .payload-richtext p{margin-bottom:10px;font-size:clamp(1.25rem,2.6vw,2rem);line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.contact-page .text-section:first-child .payload-richtext a{color:var(--terra);text-decoration-thickness:1px;text-underline-offset:6px}
+.contact-page .text-section:first-child .payload-richtext p:last-child{font-size:.75rem;color:var(--muted);margin-top:18px}
+.contact-page .text-section h2{font-size:clamp(1.7rem,2.5vw,2.3rem);margin-bottom:16px}
+@media(max-width:760px){.contact-page{padding:40px 24px 24px}.contact-page .text-section:first-child{margin-bottom:38px}}

@@ -1,5 +1,6 @@
 import type { Page, ParcoursBlock, SiteSetting } from '../../src/payload-types'
 import { teamPage } from './team'
+import { contactPage } from './contact'
 
 const rich = (...paragraphs: string[]) => ({ root: {
   type: 'root', format: '' as const, indent: 0, version: 1, direction: 'ltr' as const,
@@ -111,17 +112,7 @@ export function studyTripPages(image: number | null): Array<Pick<Page, 'title' |
       seo: { title: 'Le voyage et les 11 étapes — Australie 2027', description: 'Découvrez les onze visites envisagées autour de Sydney pour le voyage d’études BTS FED : refroidissement, eau, énergie, bâtiments et formation.' },
     },
     teamPage,
-    {
-      title: 'Nous contacter', slug: 'nous-contacter',
-      hero: { textPosition: 'left', eyebrow: 'Entreprises · Sites techniques · Établissements', heading: 'Construisons les prochaines rencontres', description: 'Vous souhaitez accueillir notre groupe, proposer une présentation technique ou échanger sur le projet ? Découvrez le format de visite que nous préparons.', image, linkLabel: 'Les informations utiles', linkUrl: '#contenu' },
-      layout: [
-        text('Notre demande en quelques mots', 'Nous préparons un voyage d’études dans la région de Sydney entre le 9 et le 23 octobre 2027, pour sept étudiants en BTS FED et deux enseignants accompagnateurs de la MFR à Cranves-Sales, en France.', 'Nous recherchons des visites et des échanges en anglais, adaptés à une formation technique supérieure de deux ans, autour du chauffage, du refroidissement, de la réfrigération, de l’hydraulique et des bâtiments économes en énergie.'),
-        text('Les informations qui nous aideront', 'Disponibilités : quelles dates et quels créneaux permettraient d’accueillir notre groupe entre le 9 et le 23 octobre 2027 ?', 'Durée : combien de temps prévoir pour la visite et, le cas échéant, pour une présentation technique ? Cette présentation est-elle comprise dans la durée totale ?', 'Organisation : quels équipements pourraient être présentés et serait-il possible d’échanger avec un technicien ou un ingénieur ?', 'Conditions d’accueil : quelles consignes, quels équipements de protection, quelles règles de confidentialité et de photographie devons-nous anticiper ? Merci également de préciser les éventuels frais.'),
-        text('Notre contact — coordonnées provisoires', 'Coordination du voyage Australie 2027 · MFR BTS · Cranves-Sales, France', 'Adresse e-mail de démonstration : voyage.australie@example.org', 'Cette adresse est fictive et ne permet pas de joindre le groupe. Elle sera remplacée par les coordonnées de l’équipe organisatrice avant la diffusion du site.'),
-        text('Un format à construire avec vous', 'Nous sommes flexibles quant à l’organisation des visites. Une présentation de vos installations, un échange technique ou une rencontre pédagogique peuvent être adaptés à vos disponibilités.', 'Nous nous engageons à respecter les règles d’accueil, de sécurité et de confidentialité de chaque organisme.'),
-      ],
-      seo: { title: 'Nous contacter — Voyage d’études Australie 2027', description: 'Accueillir les neuf participants du voyage BTS FED autour de Sydney, du 9 au 23 octobre 2027 : demande de visite et informations pratiques.' },
-    },
+    contactPage,
   ]
 }
 

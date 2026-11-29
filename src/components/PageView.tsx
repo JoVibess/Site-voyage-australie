@@ -3,9 +3,10 @@ import { safeHref } from '@/lib/urls'
 import { HeroImage } from './HeroImage'
 import { RenderBlocks } from './RenderBlocks'
 import './team.css'
+import './contact.css'
 
 export function PageView({ page }: { page: Page }) {
-  if (page.hero.variant === 'editorial') return <main id="main">
+  if (page.hero.variant === 'editorial') return <main id="main" className={page.slug === 'nous-contacter' ? 'contact-page' : undefined}>
     <header className="editorial-intro">
       {page.hero.eyebrow && <p className="eyebrow">{page.hero.eyebrow}</p>}
       <h1>{page.hero.heading}</h1>
