@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
+import { teamPage } from './content/team'
 
 if (process.env.NODE_ENV === 'production') throw new Error('Ce test écrit des données temporaires : utiliser une base de développement.')
 const payload = await getPayload({ config })
@@ -19,7 +20,7 @@ try {
   await assert.rejects(payload.create({ collection: 'users', user: editorUser, overrideAccess: false, data: { name: 'Denied', email: `denied-${suffix}@example.test`, password: randomUUID(), role: 'editor' } }))
   const updated = await payload.update({ collection: 'users', id: editor.id, user: editorUser, overrideAccess: false, data: { role: 'admin' } })
   assert.equal(updated.role, 'editor')
-  const page = await payload.create({ collection: 'pages', user: editorUser, overrideAccess: false, data: { title: 'Lorem ipsum test', slug: `test-${suffix}`, hero: { heading: 'Lorem ipsum' }, _status: 'draft' } })
+  const page = await payload.create({ collection: 'pages', user: editorUser, overrideAccess: false, data: { ...teamPage, title: 'Lorem ipsum test', slug: `test-${suffix}`, _status: 'draft' } })
   created.push({ collection: 'pages', id: page.id })
   assert.equal((await payload.find({ collection: 'pages', overrideAccess: false, where: { id: { equals: page.id } } })).totalDocs, 0)
   await payload.update({ collection: 'pages', id: page.id, user: editorUser, overrideAccess: false, data: { _status: 'published' } })
@@ -27,6 +28,15 @@ try {
   await payload.update({ collection: 'pages', id: page.id, user: editorUser, overrideAccess: false, draft: true, data: { title: 'Unpublished edit', _status: 'draft' } })
   const publicPage = await payload.findByID({ collection: 'pages', id: page.id, overrideAccess: false })
   assert.equal(publicPage.title, 'Lorem ipsum test')
+  assert.equal(publicPage.hero.variant, 'editorial')
+  const team = publicPage.layout?.[0]
+  assert.equal(team?.blockType, 'team')
+  if (team?.blockType === 'team') {
+    assert.equal(team.members.length, 9)
+    assert.equal(team.members[0].name, 'Lorem ipsum')
+    assert.equal(team.members.at(-1)?.name, 'Aliqua enim')
+    assert.ok(team.members.every(member => !member.photo))
+  }
   await assert.rejects(payload.updateGlobal({ slug: 'site-settings', user: editorUser, overrideAccess: false, data: { name: 'Denied' } }))
   await assert.rejects(payload.create({ collection: 'pages', overrideAccess: false, data: { title: 'Denied', slug: `denied-${suffix}`, hero: { heading: 'Denied' } } }))
   console.log('CMS OK : comptes, rôles, refus d’escalade, brouillons privés, publication et version publique préservée.')

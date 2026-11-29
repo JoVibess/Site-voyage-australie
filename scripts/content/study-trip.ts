@@ -1,4 +1,5 @@
 import type { Page, ParcoursBlock, SiteSetting } from '../../src/payload-types'
+import { teamPage } from './team'
 
 const rich = (...paragraphs: string[]) => ({ root: {
   type: 'root', format: '' as const, indent: 0, version: 1, direction: 'ltr' as const,
@@ -109,18 +110,7 @@ export function studyTripPages(image: number | null): Array<Pick<Page, 'title' |
       ],
       seo: { title: 'Le voyage et les 11 étapes — Australie 2027', description: 'Découvrez les onze visites envisagées autour de Sydney pour le voyage d’études BTS FED : refroidissement, eau, énergie, bâtiments et formation.' },
     },
-    {
-      title: 'L’équipe', slug: 'notre-equipe',
-      hero: { textPosition: 'left', eyebrow: 'MFR · Cranves-Sales, France', heading: 'Une équipe, la même envie d’apprendre', description: 'Sept étudiants en BTS Fluides, Énergies, Domotique et deux enseignants accompagnateurs réunis autour d’un voyage d’études en Australie.', image, linkLabel: 'Découvrir le groupe', linkUrl: '#contenu' },
-      layout: [
-        text('Notre formation : le BTS FED', 'Le BTS Fluides, Énergies, Domotique est un diplôme technique de l’enseignement supérieur préparé en deux ans. Notre formation aborde notamment le chauffage, la ventilation, la climatisation, les pompes à chaleur et la réfrigération.', 'Ce voyage doit nous permettre de confronter nos connaissances aux réalités du terrain et de découvrir les pratiques professionnelles australiennes.'),
-        text('Les sept étudiants', 'Alice · Lucas · Emma · Hugo · Léa · Noah · Manon', 'Sept regards pour observer les installations, préparer les questions techniques et partager les découvertes du voyage. La préparation des visites et les échanges en anglais font partie de cette démarche collective.', 'Présentation provisoire : ces prénoms sont fictifs et seront remplacés par ceux des participants.'),
-        text('Les deux enseignants accompagnateurs', 'Camille et Thomas accompagnent le groupe dans la préparation pédagogique du séjour et l’exploitation des visites au retour.', 'Leur rôle est de faciliter les liens entre les installations observées, les échanges avec les professionnels et les compétences travaillées en BTS FED.', 'Présentation provisoire : les prénoms des enseignants sont fictifs.'),
-        text('Apprendre ensemble, partager au retour', 'Nous souhaitons revenir avec une meilleure compréhension des systèmes techniques, de nouveaux repères professionnels et davantage d’aisance dans les échanges en anglais.', 'Les observations et les informations recueillies, dans le respect des consignes des sites visités, serviront de support à nos restitutions pédagogiques.'),
-        linkedText('Rencontrons-nous en Australie', 'Votre entreprise, votre site ou votre établissement de formation pourrait enrichir notre parcours. Nous souhaitons échanger avec les professionnels et les étudiants qui font vivre ces métiers au quotidien.', 'Nous contacter →', '/nous-contacter'),
-      ],
-      seo: { title: 'L’équipe — Voyage d’études Australie 2027', description: 'Sept étudiants en BTS FED et deux enseignants de la MFR à Cranves-Sales préparent un voyage d’études techniques en Australie.' },
-    },
+    teamPage,
     {
       title: 'Nous contacter', slug: 'nous-contacter',
       hero: { textPosition: 'left', eyebrow: 'Entreprises · Sites techniques · Établissements', heading: 'Construisons les prochaines rencontres', description: 'Vous souhaitez accueillir notre groupe, proposer une présentation technique ou échanger sur le projet ? Découvrez le format de visite que nous préparons.', image, linkLabel: 'Les informations utiles', linkUrl: '#contenu' },

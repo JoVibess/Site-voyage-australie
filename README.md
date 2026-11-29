@@ -27,7 +27,7 @@ npm run dev
 
 ## Contenu et comptes
 
-Sept blocs réordonnables : texte WYSIWYG, image/texte, vidéo YouTube, image seule, carrousel, grille d’images et parcours animé. Pages publiées/brouillons, 30 versions par page, médiathèque et paramètres de navigation. Les rédacteurs peuvent gérer et publier le contenu ; les administrateurs gèrent également les comptes et les réglages.
+Huit blocs réordonnables : texte WYSIWYG, image/texte, vidéo YouTube, image seule, carrousel, grille d’images, parcours animé et équipe avec portraits. Pages publiées/brouillons, 30 versions par page, médiathèque et paramètres de navigation. Les rédacteurs peuvent gérer et publier le contenu ; les administrateurs gèrent également les comptes et les réglages.
 
 Lire le [guide de construction des pages](docs/EDITORIAL.md).
 
@@ -35,7 +35,9 @@ Lire le [guide de construction des pages](docs/EDITORIAL.md).
 
 Les pages **Accueil**, **Le voyage**, **L’équipe** (`/notre-equipe`, adresse existante conservée) et **Nous contacter** sont alimentées par le contenu de `scripts/content/study-trip.ts`. Le parcours complet de onze étapes est sur **Le voyage** ; l’accueil en présente les trois premières. Les visites sont des pistes en préparation, sans réservation, tarif ou horaire confirmé.
 
-Les prénoms de l’équipe et l’adresse `voyage.australie@example.org` sont explicitement fictifs. Les remplacer dans Payload avant diffusion. L’adresse de démonstration n’est pas un contact opérationnel.
+La page Équipe utilise maintenant neuf encarts gris clair et du lorem ipsum, à remplacer dans Payload par les vrais portraits et présentations. L’adresse `voyage.australie@example.org` est fictive et n’est pas un contact opérationnel.
+
+`node --import tsx --env-file=.env scripts/populate-team.ts` affiche un aperçu de la refonte de l’équipe ; `--apply` remplace uniquement cette page après une sauvegarde JSON temporaire. Les données initiales sont dans `scripts/content/team.ts`. Ne pas relancer après avoir saisi les vrais membres sans vouloir remplacer ces modifications.
 
 Pour prévisualiser l’import sur une base configurée dans `.env` :
 

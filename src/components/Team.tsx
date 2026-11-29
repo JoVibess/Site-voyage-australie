@@ -1,0 +1,30 @@
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import type { TeamBlock } from '@/payload-types'
+import './team.css'
+
+export function Team({ block }: { block: TeamBlock }) {
+  if (!block.members?.length) return null
+  const MemberHeading = block.heading ? 'h3' : 'h2'
+  return <section className="team-directory" aria-label={block.heading || 'Les membres de l’équipe'}>
+    {block.heading && <h2 className="team-directory-heading">{block.heading}</h2>}
+    {block.note && <p className="team-directory-note">{block.note}</p>}
+    <ol className="team-members">
+      {block.members.map((member, index) => {
+        const photo = typeof member.photo === 'object' ? member.photo : null
+        return <li className="team-member" key={member.id || index}>
+          <figure className="team-photo">
+            {photo?.url
+              ? <img src={photo.url} alt={photo.alt || `Portrait de ${member.name}`} width={photo.width || undefined} height={photo.height || undefined} loading={index === 0 ? 'eager' : 'lazy'} />
+              : <div className="team-photo-placeholder" role="img" aria-label="Emplacement pour une photo à ajouter dans Payload" />}
+            <figcaption><span>{member.name}</span><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></figcaption>
+          </figure>
+          <div className="team-member-copy">
+            <p className="team-role">{member.role}</p>
+            <MemberHeading>{member.name}</MemberHeading>
+            <RichText data={member.description} />
+          </div>
+        </li>
+      })}
+    </ol>
+  </section>
+}

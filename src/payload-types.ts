@@ -201,6 +201,7 @@ export interface Page {
    */
   slug: string;
   hero: {
+    variant?: ('banner' | 'editorial') | null;
     /**
      * Aligne le surtitre, le titre, l’introduction et le bouton, sur ordinateur et mobile.
      */
@@ -213,7 +214,10 @@ export interface Page {
     linkUrl?: string | null;
   };
   layout?:
-    (ParcoursBlock | TextBlock | ImageTextBlock | VideoBlock | ImageBlock | CarouselBlock | GalleryBlock)[] | null;
+    | (
+        ParcoursBlock | TeamBlock | TextBlock | ImageTextBlock | VideoBlock | ImageBlock | CarouselBlock | GalleryBlock
+      )[]
+    | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -260,6 +264,44 @@ export interface ParcoursBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'parcours';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamBlock".
+ */
+export interface TeamBlock {
+  heading?: string | null;
+  note?: string | null;
+  /**
+   * Réordonner les membres par glisser-déposer. Les portraits et textes alternent automatiquement.
+   */
+  members: {
+    name: string;
+    role: string;
+    /**
+     * Privilégier un portrait vertical, avec le visage centré. Le cadre vintage est ajouté automatiquement.
+     */
+    photo?: (number | null) | Media;
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'team';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -528,6 +570,7 @@ export interface PagesSelect<T extends boolean = true> {
   hero?:
     | T
     | {
+        variant?: T;
         textPosition?: T;
         eyebrow?: T;
         heading?: T;
@@ -540,6 +583,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         parcours?: T | ParcoursBlockSelect<T>;
+        team?: T | TeamBlockSelect<T>;
         richText?: T | TextBlockSelect<T>;
         imageText?: T | ImageTextBlockSelect<T>;
         video?: T | VideoBlockSelect<T>;
@@ -572,6 +616,25 @@ export interface ParcoursBlockSelect<T extends boolean = true> {
         description?: T;
         image?: T;
         information?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamBlock_select".
+ */
+export interface TeamBlockSelect<T extends boolean = true> {
+  heading?: T;
+  note?: T;
+  members?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        photo?: T;
+        description?: T;
         id?: T;
       };
   id?: T;

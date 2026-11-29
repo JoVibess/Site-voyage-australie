@@ -4,11 +4,13 @@ import { MediaImage } from './MediaImage'
 import { Video } from './Video'
 import { Carousel } from './Carousel'
 import { Parcours } from './Parcours'
+import { Team } from './Team'
 
 export function RenderBlocks({ blocks }: { blocks: Page['layout'] }) {
   return <div id="contenu">{blocks?.map((block, i) => {
     const key = block.id || i
     switch (block.blockType) {
+      case 'team': return <Team key={key} block={block} />
       case 'parcours': return <Parcours key={key} block={block} />
       case 'richText': return <section className="section text-section" key={key}>{block.heading && <h2>{block.heading}</h2>}<RichText data={block.content} /></section>
       case 'imageText': {

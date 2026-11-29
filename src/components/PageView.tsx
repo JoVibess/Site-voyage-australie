@@ -2,7 +2,16 @@ import type { Page } from '@/payload-types'
 import { safeHref } from '@/lib/urls'
 import { HeroImage } from './HeroImage'
 import { RenderBlocks } from './RenderBlocks'
+import './team.css'
 
 export function PageView({ page }: { page: Page }) {
+  if (page.hero.variant === 'editorial') return <main id="main">
+    <header className="editorial-intro">
+      {page.hero.eyebrow && <p className="eyebrow">{page.hero.eyebrow}</p>}
+      <h1>{page.hero.heading}</h1>
+      {page.hero.description && <p className="editorial-intro-description">{page.hero.description}</p>}
+    </header>
+    <RenderBlocks blocks={page.layout} />
+  </main>
   return <main id="main"><section className={`hero${page.hero.textPosition === 'center' ? ' hero--center' : ''}`}><HeroImage media={page.hero.image} /><div className="hero-shade" /><div className="hero-content"><p className="eyebrow">{page.hero.eyebrow}</p><h1>{page.hero.heading}</h1>{page.hero.description && <p className="hero-description">{page.hero.description}</p>}{page.hero.linkLabel && page.hero.linkUrl && <a className="button" href={safeHref(page.hero.linkUrl)}>{page.hero.linkLabel}<span aria-hidden="true">↗</span></a>}</div><span className="hero-index" aria-hidden="true">01 — 06</span></section><RenderBlocks blocks={page.layout} /></main>
 }

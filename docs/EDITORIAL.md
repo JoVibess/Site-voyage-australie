@@ -11,6 +11,7 @@
 | Bloc | Champs et comportement |
 | --- | --- |
 | Parcours | Titre requis, surtitre et introduction facultatifs, puis 1 à 20 étapes réordonnables. Chaque étape contient un titre court et une description WYSIWYG, avec une image et une information complémentaire facultatives. |
+| Équipe — portraits | De 1 à 30 membres réordonnables : nom, rôle, présentation WYSIWYG et portrait facultatif. Sans portrait, un encart gris clair s’affiche. Cadres papier discrets et disposition en quinconce automatique. |
 | Texte enrichi | Titre facultatif, éditeur WYSIWYG : paragraphes, titres, gras, italique, listes, liens. |
 | Image et texte | Image, surtitre, titre, WYSIWYG et position gauche/droite/haut/bas. En haut ou en bas, l’image occupe toute la largeur du bloc et conserve ses proportions ; le texte est dessous ou dessus, y compris sur mobile. Les positions gauche/droite placent l’image avant le texte sur mobile. |
 | Vidéo YouTube | Titre, lien HTTPS YouTube, couverture facultative, légende. YouTube se charge au clic sur Lire. |
@@ -19,6 +20,12 @@
 | Grille d’images | Titre, images avec légendes, 2/3/4 colonnes sur ordinateur et adaptation mobile. |
 
 Les images passent par **Médiathèque** (JPEG, PNG, WebP, AVIF ; 15 Mo maximum). Renseigner le texte alternatif. Un média est public dès son téléversement, même s’il est utilisé dans un brouillon : ne pas y déposer de fichiers confidentiels.
+
+### Modifier la page Équipe
+
+Dans **Pages → L’équipe**, l’introduction utilise **Présentation → Introduction épurée, sans image** : le grand titre, le surtitre et l’introduction restent éditables, sans la grande bannière photographique. Les autres pages conservent leur bannière.
+
+Ouvrir le bloc **Trombinoscope / Équipe — portraits** puis un membre pour remplacer le lorem ipsum, renseigner son rôle et ajouter sa photo depuis la médiathèque. Privilégier un portrait vertical 4:5 avec le visage centré. Les fonds gris sont de simples emplacements CSS : aucune image fictive n’a été ajoutée. Réordonner, ajouter ou supprimer des membres selon les besoins, puis publier.
 
 Dans **Réglages du site**, l’administrateur définit le nom, la navigation, le pied de page et l’adresse e-mail. Les liens des menus se configurent explicitement : créer une page ne l’ajoute pas automatiquement au menu.
 
