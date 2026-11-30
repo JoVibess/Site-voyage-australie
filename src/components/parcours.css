@@ -44,5 +44,4 @@
 }
 @media(prefers-reduced-motion:reduce){
   .parcours-card,.parcours-pin,.parcours-dot-active{opacity:1!important;transform:none!important}
-  .parcours-route-progress{stroke-dasharray:none!important;stroke-dashoffset:0!important}
 }

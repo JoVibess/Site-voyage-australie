@@ -72,10 +72,6 @@ export function Parcours({ block, locale = 'fr' }: { block: ParcoursBlock; local
         vehicle!.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) translate(-50%, -50%)`
         vehicle!.style.opacity = visible ? '1' : '0'
       }
-      if (reducedMotion.matches) {
-        positionVehicle(length, true)
-        return
-      }
       const sampleCount = Math.min(2048, Math.max(128, Math.ceil(length / 6)))
       const samples = length === 0 ? [] : Array.from({ length: sampleCount + 1 }, (_, index) => ({
         y: line!.getPointAtLength(length * index / sampleCount).y,
@@ -115,7 +111,9 @@ export function Parcours({ block, locale = 'fr' }: { block: ParcoursBlock; local
             trigger: track,
             start: `top+=${start} 55%`,
             end: `top+=${end} 55%`,
-            scrub: 0.25,
+            // Keep the route tied to scrolling even with reduced motion (iOS).
+            // Remove the delayed catch-up, rather than jumping to the destination.
+            scrub: reducedMotion.matches ? true : 0.25,
             invalidateOnRefresh: true,
             onRefresh: syncToScroll,
           },
