@@ -35,7 +35,7 @@ Lire le [guide de construction des pages](docs/EDITORIAL.md).
 
 Les pages **Accueil**, **Le voyage**, **L’équipe** (`/notre-equipe`, adresse existante conservée) et **Nous contacter** sont alimentées par le contenu de `scripts/content/study-trip.ts`. Le parcours complet de onze étapes est sur **Le voyage** ; l’accueil en présente les trois premières. Les visites sont des pistes en préparation, sans réservation, tarif ou horaire confirmé.
 
-La page Équipe utilise maintenant neuf encarts gris clair et du lorem ipsum, à remplacer dans Payload par les vrais portraits et présentations. L’adresse `voyage.australie@example.org` est fictive et n’est pas un contact opérationnel.
+La page Équipe présente les sept étudiants et les deux enseignants dans deux sections. Les portraits restent des encarts gris clair et les descriptions individuelles sont en lorem ipsum, à compléter dans Payload. L’adresse `voyage.australie@example.org` est fictive et n’est pas un contact opérationnel.
 
 `node --import tsx --env-file=.env scripts/populate-team.ts` affiche un aperçu de la refonte de l’équipe ; `--apply` remplace uniquement cette page après une sauvegarde JSON temporaire. Les données initiales sont dans `scripts/content/team.ts`. Ne pas relancer après avoir saisi les vrais membres sans vouloir remplacer ces modifications.
 
@@ -66,7 +66,7 @@ media/                   Fichiers téléversés, ignorés par Git
 Utiliser `main` comme branche stable et une branche courte par fonctionnalité. Commits ciblés, par exemple `feat(cms): add quote block`, `fix(media): preserve alt text`, `docs: update deployment guide`. `package-lock.json`, types générés, import map et migrations sont versionnés. Ne jamais committer `.env`, `node_modules`, `.next` ou `media`.
 
 ```bash
-git switch -c feat/nom-de-la-fonctionnalite
+git switch -c codex/nom-de-la-fonctionnalite
 # Modifier les schémas ou composants.
 npm run generate:types
 npm run generate:importmap
@@ -76,7 +76,7 @@ npm test
 npm run build
 git add src tests package.json package-lock.json
 git commit -m "feat(cms): description de la modification"
-git push -u origin feat/nom-de-la-fonctionnalite
+git push -u origin codex/nom-de-la-fonctionnalite
 ```
 
 En développement, Payload synchronise les schémas automatiquement. Créer malgré tout une migration pour chaque changement de schéma à livrer. Ne pas appliquer les migrations sur une base de développement déjà synchronisée sans vérifier l’avertissement Payload : les tester sur une base distincte, vide ou restaurée depuis staging. En production, la synchronisation automatique est désactivée.
@@ -85,7 +85,7 @@ La CI GitHub vérifie les types générés, TypeScript, les tests, les migration
 
 ## Relier à GitHub ou GitLab
 
-Le dépôt local est initialisé sur `main`. Créer un dépôt distant **vide**, puis remplacer l’URL :
+Le dépôt est déjà relié à `https://github.com/JoVibess/Site-voyage-australie.git` sur `main`. Pour un autre dépôt neuf uniquement :
 
 ```bash
 git remote add origin git@github.com:VOTRE_COMPTE/site-voyage-australie.git
@@ -111,6 +111,6 @@ Pour la recette sur une base dédiée terminant par `_test`, `scripts/preview-pa
 
 Le footer se configure dans **Réglages du site → Pied de page** : logo, textes, colonnes de menu, coordonnées, réseaux sociaux, liens légaux et copyright. Le test `npm run test:footer` vérifie l’enregistrement et le rendu sur une base dédiée dont le nom se termine par `_test`.
 
-Le [guide Coolify](docs/COOLIFY.md) détaille le Dockerfile, PostgreSQL, les volumes, les secrets et les migrations. Le code, la base et les médias ont des cycles de sauvegarde distincts.
+Le [guide Coolify](docs/COOLIFY.md) détaille le Dockerfile, PostgreSQL, les volumes, le transfert du contenu actuel et le webhook GitHub qui redéploie sur les pushes de `main`. `npm run export:production` prépare les données et médias pour le premier transfert, sans modifier la base locale. La CI teste aussi le démarrage Docker et la conservation des médias après remplacement du conteneur. Le code, la base et les médias ont des cycles de sauvegarde distincts.
 
 Les overrides npm corrigent des dépendances transitives signalées par l’audit (Happy DOM, DOMPurify et esbuild). Les réévaluer lors des mises à jour de Payload.

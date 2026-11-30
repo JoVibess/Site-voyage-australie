@@ -2,6 +2,10 @@
 
 ## Non publié
 
+- Production Coolify : validation des variables, migrations sérialisées et refus des bases synchronisées en développement, vérification des droits du volume média.
+- Test Docker en CI : administration, publication, téléversement et conservation du contenu après remplacement du conteneur.
+- Export privé des contenus et médias pour le premier transfert ; guide de déploiement et branchement du webhook GitHub sur `main`.
+
 - Parcours : véhicule SVG fourni, teinté comme le tracé et synchronisé avec son extrémité au scroll dans les deux sens ; position fixe en mode mouvement réduit.
 
 - Parcours : virages plus arrondis aux marqueurs et étapes rapprochées verticalement sur ordinateur et mobile.

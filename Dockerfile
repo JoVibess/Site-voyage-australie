@@ -20,6 +20,7 @@ COPY --from=builder --chown=node:node /app/public ./public
 COPY --from=builder --chown=node:node /app/src ./src
 COPY --from=builder --chown=node:node /app/tsconfig.json ./tsconfig.json
 COPY --chown=node:node scripts/start-container.sh ./scripts/start-container.sh
+COPY --chown=node:node scripts/migrate-production.ts ./scripts/migrate-production.ts
 RUN mkdir -p /app/media && chown node:node /app/media
 USER node
 EXPOSE 3000

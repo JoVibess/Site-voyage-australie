@@ -3,7 +3,6 @@ import '@payloadcms/next/css'
 import { RootLayout, handleServerFunctions } from '@payloadcms/next/layouts'
 import type { ServerFunctionClient } from 'payload'
 import { importMap } from './admin/importMap'
-import { fetchRouteOnCacheMiss } from 'next/dist/client/components/segment-cache/cache'
 
 const serverFunction: ServerFunctionClient = async (args) => {
   'use server'

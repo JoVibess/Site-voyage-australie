@@ -4,3 +4,9 @@ node_modules
 .env*
 media
 *.log
+backups
+coverage
+tests
+docs
+*.tsbuildinfo
+.github

@@ -5,6 +5,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -33,3 +36,22 @@ jobs:
       - run: npm run db:migrate && npm run test:cms
       - run: npm run test:footer
       - run: npm run build
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the production image on an isolated database
+        run: docker compose -p australie-production-test -f compose.production-test.yaml up -d --build --wait --wait-timeout 240
+      - name: Verify authentication, publication and uploads
+        run: docker compose -p australie-production-test -f compose.production-test.yaml exec -T app node --input-type=module < scripts/smoke-production.mjs
+      - name: Replace the application container
+        run: docker compose -p australie-production-test -f compose.production-test.yaml up -d --no-deps --force-recreate --wait --wait-timeout 120 app
+      - name: Verify content and media persist
+        run: docker compose -p australie-production-test -f compose.production-test.yaml exec -T app node --input-type=module - --verify < scripts/smoke-production.mjs
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -p australie-production-test -f compose.production-test.yaml logs --tail=100
+      - name: Clean up the disposable test environment
+        if: always()
+        run: docker compose -p australie-production-test -f compose.production-test.yaml down -v
