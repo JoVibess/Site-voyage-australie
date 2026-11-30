@@ -29,6 +29,7 @@ if (process.env.NODE_ENV === 'production' && !buildOnly) {
 export default buildConfig({
   admin: { user: 'users', importMap: { baseDir: dirname }, meta: { titleSuffix: ' · Cap Australie' } },
   i18n: { fallbackLanguage: 'fr', supportedLanguages: { fr } },
+  localization: { locales: [{ label: 'Français', code: 'fr' }, { label: 'English', code: 'en' }], defaultLocale: 'fr', fallback: true },
   collections: [Users, Media, Pages],
   globals: [SiteSettings],
   editor: lexicalEditor(),

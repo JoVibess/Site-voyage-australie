@@ -114,3 +114,14 @@ Le footer se configure dans **Réglages du site → Pied de page** : logo, texte
 Le [guide Coolify](docs/COOLIFY.md) détaille le Dockerfile, PostgreSQL, les volumes, le transfert du contenu actuel et le webhook GitHub qui redéploie sur les pushes de `main`. `npm run export:production` prépare les données et médias pour le premier transfert, sans modifier la base locale. La CI teste aussi le démarrage Docker et la conservation des médias après remplacement du conteneur. Le code, la base et les médias ont des cycles de sauvegarde distincts.
 
 Les overrides npm corrigent des dépendances transitives signalées par l’audit (Happy DOM, DOMPurify et esbuild). Les réévaluer lors des mises à jour de Payload.
+
+
+## Langues du site
+
+Le site propose `/fr` et `/en`. Les anciennes adresses sans préfixe redirigent vers la langue préférée du navigateur (`Accept-Language`), avec le français par défaut. Le bouton FR / EN du header garde la même page et mémorise le choix pendant un an ; ce choix prime sur la détection du navigateur. Les routes `/admin`, `/api` et les médias restent inchangés.
+
+Dans Payload, utiliser le sélecteur **Français / English** pour éditer les titres, textes enrichis, menus, légendes, textes alternatifs et le footer. Les images, noms des membres, liens et structures des blocs sont partagés entre les langues. Une traduction absente utilise le français. Les nouveaux contenus ne sont pas traduits automatiquement : renseigner leur version English dans Payload.
+
+La migration `20261130_221830_bilingual_content` conserve les données françaises et leur historique, puis initialise une fois les traductions anglaises du contenu existant. Les modifications anglaises faites ensuite dans Payload sont conservées lors des redéploiements.
+
+Vérification en lecture seule après déploiement : `node scripts/check-localized-site.mjs https://voyage-australie.joeydecroix.com`.

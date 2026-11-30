@@ -1,5 +1,7 @@
 'use client'
 
+import { ui, type Locale } from '@/i18n/shared'
+
 import { useId, useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -10,7 +12,7 @@ import { MediaImage } from './MediaImage'
 import { ParcoursVehicle } from './ParcoursVehicle'
 import './parcours.css'
 
-export function Parcours({ block }: { block: ParcoursBlock }) {
+export function Parcours({ block, locale = 'fr' }: { block: ParcoursBlock; locale?: Locale }) {
   const rootRef = useRef<HTMLElement>(null)
   const titleID = useId()
 
@@ -176,7 +178,7 @@ export function Parcours({ block }: { block: ParcoursBlock }) {
             <span className="parcours-dot"><span className="parcours-dot-active" /></span>
           </div>
           <article className="parcours-card">
-            <p className="parcours-step-number"><span className="sr-only">Étape </span>{String(index + 1).padStart(2, '0')}</p>
+            <p className="parcours-step-number"><span className="sr-only">{ui[locale].step} </span>{String(index + 1).padStart(2, '0')}</p>
             <h3>{step.title}</h3>
             <RichText data={step.description} />
             {step.information && <p className="parcours-information">{step.information}</p>}

@@ -12,7 +12,7 @@ export const Media: CollectionConfig = {
     adminThumbnail: 'card',
   },
   fields: [
-    { name: 'alt', label: 'Texte alternatif (accessibilité)', type: 'text', required: true },
+    { name: 'alt', label: 'Texte alternatif (accessibilité)', type: 'text', localized: true, required: true },
     { name: 'credit', label: 'Crédit photographique', type: 'text' },
   ],
 }

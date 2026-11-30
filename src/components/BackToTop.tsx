@@ -1,9 +1,11 @@
 'use client'
 
+import { ui, type Locale } from '@/i18n/shared'
+
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
-export function BackToTop() {
+export function BackToTop({ locale = 'fr' }: { locale?: Locale }) {
   const [visible, setVisible] = useState(false)
   const pathname = usePathname()
 
@@ -18,7 +20,7 @@ export function BackToTop() {
     type="button"
     className="back-to-top"
     data-visible={visible}
-    aria-label="Revenir en haut de la page"
+    aria-label={ui[locale].top}
     aria-hidden={!visible}
     tabIndex={visible ? 0 : -1}
     onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}

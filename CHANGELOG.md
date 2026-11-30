@@ -29,3 +29,11 @@
 - Administration française, rôles administrateur/rédacteur, brouillons et historique.
 - Contenus et illustrations abstraites de démonstration en lorem ipsum.
 - Dockerfile Coolify, migration initiale, vérifications CI et documentation.
+
+
+## 2026-11-30 — Site bilingue français / anglais
+
+- Sélecteur FR / EN dans le header, détection du navigateur avant affichage et mémorisation du choix manuel.
+- Routes publiques localisées, liens internes et métadonnées canoniques/alternatives par langue.
+- Champs éditoriaux localisés dans Payload et traduction initiale des quatre pages, des onze étapes, des menus et du footer.
+- Migration conservant le contenu français, les médias et les versions ; vérifiée sur une copie de la base existante avec retour arrière.

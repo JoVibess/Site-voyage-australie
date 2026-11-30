@@ -10,3 +10,6 @@ media/*
 *.log
 coverage/
 backups/
+
+.playwright-cli/
+output/playwright/
