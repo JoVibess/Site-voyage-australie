@@ -12,8 +12,8 @@ export const teamPage: Pick<Page, 'title' | 'slug' | 'hero' | 'layout' | 'seo'> 
   title: 'L’équipe', slug: 'notre-equipe',
   hero: {
     variant: 'editorial', textPosition: 'left', eyebrow: 'L’équipe',
-    heading: 'Lorem ipsum dolor.',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.',
+    heading: 'Des parcours différents, un voyage commun',
+    description: 'Sept étudiants issus de cursus différents et deux enseignants réunis autour d’un même projet. Chacun apporte son expérience, ses centres d’intérêt et ses aspirations professionnelles. Ce voyage en Australie sera l’occasion d’apprendre ensemble, de partager nos regards et d’enrichir le parcours de chacun.',
     image: null, linkLabel: null, linkUrl: null,
   },
   layout: [
