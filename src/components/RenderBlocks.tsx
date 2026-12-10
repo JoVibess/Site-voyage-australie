@@ -7,6 +7,7 @@ import { Video } from './Video'
 import { Carousel } from './Carousel'
 import { Parcours } from './Parcours'
 import { Team } from './Team'
+import './single-image.css'
 
 export function RenderBlocks({ blocks, locale = 'fr' }: { blocks: Page['layout']; locale?: Locale }) {
   return <div id="contenu">{blocks?.map((block, i) => {

@@ -1,0 +1,20 @@
+.wide-image {
+  padding: clamp(10px, 1.8vw, 22px);
+  padding-bottom: clamp(18px, 2.4vw, 32px);
+  background: #fffdf7;
+  border: 1px solid #e9e2d6;
+  box-shadow: 0 7px 18px #3731240d, 0 1px 3px #3731240b;
+}
+
+.wide-image > img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.wide-image > figcaption {
+  padding: 14px 4px 0;
+  color: #6e7064;
+  font-family: var(--serif);
+  font-style: italic;
+}
